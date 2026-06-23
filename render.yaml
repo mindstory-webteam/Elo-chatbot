@@ -1,0 +1,40 @@
+# Render Blueprint — deploy this whole service from the repo.
+# In Render: New + > Blueprint > pick your repo. Render reads this file.
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: website-chatbot
+    runtime: docker            # builds from the Dockerfile in the repo root
+    plan: standard             # 2 GB RAM. Free/Starter (512 MB) OOM with PyTorch.
+    region: singapore          # pick the region closest to your users
+    healthCheckPath: /health
+    autoDeploy: true
+
+    # Persistent disk so the vector DB + site registry survive restarts/deploys.
+    # Without this, all ingested sites are lost whenever the instance recycles.
+    disk:
+      name: chatbot-data
+      mountPath: /var/data
+      sizeGB: 1
+
+    envVars:
+      - key: LLM_PROVIDER
+        value: deepseek
+      - key: DEEPSEEK_MODEL
+        value: deepseek-v4-flash
+      - key: DEEPSEEK_BASE_URL
+        value: https://api.deepseek.com
+      - key: EMBEDDINGS_PROVIDER
+        value: local
+      # Point storage at the mounted disk (NOT the default ./data).
+      - key: CHROMA_DIR
+        value: /var/data/chroma
+      - key: SQLITE_PATH
+        value: /var/data/sites.db
+      - key: CORS_ORIGINS
+        value: "*"               # tighten to your website's domain later
+      # Secrets — leave these unset here and fill them in the Render dashboard.
+      - key: DEEPSEEK_API_KEY
+        sync: false
+      - key: ADMIN_TOKEN
+        sync: false
