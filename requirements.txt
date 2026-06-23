@@ -1,0 +1,29 @@
+# --- Web framework ---
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+pydantic-settings==2.7.1
+python-multipart==0.0.20
+
+# --- Crawling ---
+requests==2.32.3
+beautifulsoup4==4.12.3
+lxml==5.3.0
+# Optional, only needed for JavaScript-heavy sites (see README):
+# playwright==1.49.1
+
+# --- Embeddings (local, free default) ---
+sentence-transformers==3.3.1
+
+# --- Vector database ---
+# 1.x ships prebuilt wheels (incl. Windows) and a Rust core, so installing it
+# does NOT require a C++ compiler. Do not downgrade to 0.5.x: that pulls
+# chroma-hnswlib, which compiles from source and needs MSVC Build Tools.
+chromadb==1.5.9
+
+# --- LLM providers (install the one you use) ---
+anthropic==0.42.0
+openai==1.59.6
+
+# --- Utilities ---
+tenacity==9.0.0

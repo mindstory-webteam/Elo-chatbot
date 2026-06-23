@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Website AI Chatbot — Demo</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+           max-width: 720px; margin: 60px auto; padding: 0 20px; color: #0f172a; line-height: 1.6; }
+    h1 { font-size: 28px; }
+    code { background: #f1f5f9; padding: 2px 6px; border-radius: 6px; font-size: 90%; }
+    .note { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 14px 16px; }
+    ol { padding-left: 20px; }
+  </style>
+</head>
+<body>
+  <h1>Website AI Chatbot — Demo</h1>
+  <p>This page exists so you can test the widget end to end. The chat bubble is in
+     the bottom-right corner.</p>
+
+  <div class="note">
+    <strong>Before it works:</strong>
+    <ol>
+      <li>Register a site and copy its <code>api_token</code> (see the README, Quick start).</li>
+      <li>Ingest that site so the bot has content to answer from.</li>
+      <li>Paste the token into the <code>data-site-token</code> attribute of the
+          script tag at the bottom of this file.</li>
+    </ol>
+  </div>
+
+  <p>To embed the bot on any real website, the owner only needs this single tag:</p>
+  <pre><code>&lt;script src="https://YOUR_SERVER/widget/chatbot-widget.js"
+        data-api-url="https://YOUR_SERVER"
+        data-site-token="site_xxxxxxxx"
+        data-languages="English,Hindi,Malayalam"
+        data-title="Ask us anything"&gt;&lt;/script&gt;</code></pre>
+
+  <!-- Replace PASTE_SITE_TOKEN_HERE with a real token to activate the widget. -->
+  <script
+    src="/widget/chatbot-widget.js"
+    data-api-url=""
+    data-site-token="PASTE_SITE_TOKEN_HERE"
+    data-languages="English,Hindi,Malayalam"
+    data-title="Ask about this site"></script>
+</body>
+</html>
